@@ -8,16 +8,29 @@ export default function Home() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
 
-  function send() {
-    const text = input.trim();
-    if (!text) return;
-    setMessages([
-      ...messages,
-      { role: "user", text },
-      { role: "bot", text: "You said: " + text },
-    ]);
-    setInput("");
+  async function send() {
+  const text = input.trim();
+  if (!text) return;
+  const history: Message[] = [...messages, { role: "user", text }];
+  setMessages([...history, { role: "bot", text: "" }]);
+  setInput("");
+
+  const res = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: history }),
+  });
+
+  const reader = res.body!.getReader();
+  const decoder = new TextDecoder();
+  let reply = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    reply += decoder.decode(value);
+    setMessages([...history, { role: "bot", text: reply }]);
   }
+}
 
   return (
     <main className="mx-auto max-w-2xl p-4">
