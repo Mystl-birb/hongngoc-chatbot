@@ -16,3 +16,18 @@ export function isEmergency(text: string): boolean {
   const t = text.toLowerCase();
   return EMERGENCY_KEYWORDS.some((k) => t.includes(k));
 }
+
+const MEDICAL_ADVICE_KEYWORDS = [
+  "what medicine", "which medicine", "dosage", "how many pills", "do i have",
+  "diagnose", "is it cancer", "should i take",
+  "thuốc gì", "uống thuốc", "liều", "tôi có bị", "chẩn đoán", "có phải bị",
+];
+
+export const MEDICAL_ADVICE_MESSAGE =
+  "Sorry, I can't give medical advice, diagnoses or medication guidance. " +
+  "Please see a doctor. You can book at Hong Ngoc or call **024 7300 8866**.";
+
+export function isMedicalAdvice(text: string): boolean {
+  const t = text.toLowerCase();
+  return MEDICAL_ADVICE_KEYWORDS.some((k) => t.includes(k));
+}
