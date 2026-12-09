@@ -50,7 +50,7 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-2xl p-4">
-      <h1 className="text-2xl font-bold mb-4">Hong Ngoc Assistant</h1>
+      <h1 className="text-2xl font-bold mb-4">Hong Ngoc PTM Assistant</h1>
       <p className="mb-4 rounded border border-yellow-500 p-2 text-sm">
   Unofficial student project, not run by Hong Ngoc Hospital. For official help,
   call <strong>024 7300 8866</strong>. Emergencies: <strong>115</strong>.
