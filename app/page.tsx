@@ -4,6 +4,13 @@ import { useState } from "react";
 
 type Message = { role: "user" | "bot"; text: string };
 
+function renderText(text: string) {
+  const parts = text.split(/\*\*(.+?)\*\*/g);
+  return parts.map((part, i) =>
+    i % 2 === 1 ? <strong key={i}>{part}</strong> : part
+  );
+}
+
 export default function Home() {
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -51,8 +58,8 @@ export default function Home() {
             key={i}
             className={m.role === "user" ? "text-right" : "text-left"}
           >
-            <span className="inline-block rounded-lg border px-3 py-2">
-              {m.text}
+            <span className="inline-block rounded-lg border px-3 py-2 whitespace-pre-wrap">
+              {renderText(m.text)}
             </span>
           </div>
         ))}
