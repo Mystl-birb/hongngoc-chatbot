@@ -9,7 +9,8 @@ const CAMPUS = "Phúc Trường Minh";
 
 type Doctor = {
   name: string;
-  profileUrl: string;
+  profileUrl: string | null;
+  sourceUrl: string;
   details: string[];
   scrapedAt: string;
 };
@@ -18,22 +19,23 @@ function clean(text: string) {
   return text.replace(/\s+/g, " ").trim();
 }
 
-function parseListPage(html: string): Doctor[] {
+function parseListPage(html: string, pageUrl: string): Doctor[] {
   const $ = cheerio.load(html);
   const doctors: Doctor[] = [];
 
   $('[class~="--txt"]').each((_, card) => {
     const name = clean($(card).find('[class~="--name"]').text());
-    const href = $(card).find('a[class~="--link"]').attr("href");
+    const href = $(card).find('[class~="--name"]').closest("a").attr("href");
     const details = $(card)
       .find("li span")
       .map((_, el) => clean($(el).text()))
       .get();
 
-    if (name && href) {
+    if (name && details.length > 0) {
       doctors.push({
         name,
-        profileUrl: BASE + href,
+        profileUrl: href ? BASE + href : null,
+        sourceUrl: href ? BASE + href : pageUrl,
         details,
         scrapedAt: new Date().toISOString(),
       });
@@ -43,16 +45,24 @@ function parseListPage(html: string): Doctor[] {
   return doctors;
 }
 
-const all: Doctor[] = [];
-for (let page = 1; page <= TOTAL_PAGES; page++) {
-  const html = await fetchPage(`${LIST_URL}?page=${page}`);
-  const found = parseListPage(html);
-  console.log(`Page ${page}: ${found.length} doctors`);
-  all.push(...found);
+async function main() {
+  const all: Doctor[] = [];
+  for (let page = 1; page <= TOTAL_PAGES; page++) {
+    const pageUrl = `${LIST_URL}?page=${page}`;
+    const html = await fetchPage(pageUrl);
+    const found = parseListPage(html, pageUrl);
+    console.log(`Page ${page}: ${found.length} doctors`);
+    all.push(...found);
+  }
+
+  const ptm = all.filter((d) => d.details.some((x) => x.includes(CAMPUS)));
+  console.log(`Total: ${all.length}. At ${CAMPUS}: ${ptm.length}`);
+
+  await mkdir("data", { recursive: true });
+  await writeFile("data/doctors.json", JSON.stringify(ptm, null, 2), "utf-8");
 }
 
-const ptm = all.filter((d) => d.details.some((x) => x.includes(CAMPUS)));
-console.log(`Total: ${all.length}. At ${CAMPUS}: ${ptm.length}`);
-
-await mkdir("data", { recursive: true });
-await writeFile("data/doctors.json", JSON.stringify(ptm, null, 2), "utf-8");
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
