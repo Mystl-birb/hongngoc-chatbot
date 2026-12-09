@@ -1,11 +1,5 @@
 // A fake AI: later we swap this for Claude without touching anything else.
-async function* fakeModel(question: string) {
-  const reply = `You asked: "${question}". I'm a fake bot for now.`;
-  for (const word of reply.split(" ")) {
-    await new Promise((r) => setTimeout(r, 100)); // wait 0.1s
-    yield word + " ";
-  }
-}
+import { getModel } from "@/lib/model";
 
 export async function POST(req: Request) {
   const { messages } = await req.json();
@@ -14,7 +8,7 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
-      for await (const chunk of fakeModel(last)) {
+      for await (const chunk of getModel()(messages)) {
         controller.enqueue(encoder.encode(chunk));
       }
       controller.close();
