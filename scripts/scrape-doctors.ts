@@ -19,7 +19,7 @@ function clean(text: string) {
   return text.replace(/\s+/g, " ").trim();
 }
 
-function parseListPage(html: string, pageUrl: string): Doctor[] {
+export function parseListPage(html: string, pageUrl: string): Doctor[] {
   const $ = cheerio.load(html);
   const doctors: Doctor[] = [];
 
@@ -61,8 +61,9 @@ async function main() {
   await mkdir("data", { recursive: true });
   await writeFile("data/doctors.json", JSON.stringify(ptm, null, 2), "utf-8");
 }
-
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1]?.includes("scrape-doctors")) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
