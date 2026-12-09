@@ -5,7 +5,7 @@ export type FaqEntry = {
   keywords: string[];
 };
 
-export const HOTLINE = "PUT THE REAL HOTLINE HERE";
+export const HOTLINE = "024 3927 5568";
 
 export const faq: FaqEntry[] = [
   {
@@ -31,5 +31,11 @@ export const faq: FaqEntry[] = [
     answer: "We offer a wide range of medical services including general practice, specialist consultations, diagnostic tests, and emergency care.",
     sourceUrl: "https://hongngochospital.vn/vi/dich-vu",
     keywords: ["services", "medical", "healthcare", "dịch vụ", "y tế"],
+  },
+  {
+    question: "who are your insurance partners?",
+    answer: "We partner with a variety of insurance providers to ensure our patients have access to the care they need. For a full list of our insurance partners, please visit our website.",
+    sourceUrl: "https://hongngochospital.vn/vi/cac-don-vi-bao-hiem-duoc-bao-lanh-vien-phi-tai-he-thong-y-te-hong-ngoc",
+    keywords: ["insurance", "partners", "bảo hiểm", "đối tác"],
   }
 ];
