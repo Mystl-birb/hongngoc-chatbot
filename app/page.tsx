@@ -1,9 +1,53 @@
 "use client";
 
+import { useState } from "react";
+
+type Message = { role: "user" | "bot"; text: string };
+
 export default function Home() {
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState<Message[]>([]);
+
+  function send() {
+    const text = input.trim();
+    if (!text) return;
+    setMessages([
+      ...messages,
+      { role: "user", text },
+      { role: "bot", text: "You said: " + text },
+    ]);
+    setInput("");
+  }
+
   return (
     <main className="mx-auto max-w-2xl p-4">
-      <h1 className="text-2xl font-bold">Hong Ngoc Assistant</h1>
+      <h1 className="text-2xl font-bold mb-4">Hong Ngoc Assistant</h1>
+
+      <div className="space-y-2 mb-4">
+        {messages.map((m, i) => (
+          <div
+            key={i}
+            className={m.role === "user" ? "text-right" : "text-left"}
+          >
+            <span className="inline-block rounded-lg border px-3 py-2">
+              {m.text}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex gap-2">
+        <textarea
+          className="flex-1 border rounded p-2"
+          rows={1}
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask a question..."
+        />
+        <button className="border rounded px-4" onClick={send}>
+          Send
+        </button>
+      </div>
     </main>
   );
 }
