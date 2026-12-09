@@ -18,7 +18,7 @@ export const faq: FaqEntry[] = [
     question: "How can I contact customer support?",
     answer: "You can reach our customer support team at any time by calling the hotline **024 3927 5568** or sending an email to **info@hongngochospital.vn** or fill in the form on our website if you require consultation.",
     sourceUrl: "https://hongngochospital.vn/vi/lien-he",
-    keywords: ["contact", "support", "hotline", "email", "liên hệ"],
+    keywords: ["contact", "support", "hotline", "email", "liên hệ", "phone", "number"],
   },
   {
     question: "What are your addresses and locations?",

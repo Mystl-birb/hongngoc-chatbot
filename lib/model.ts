@@ -1,8 +1,7 @@
 export type ChatMessage = { role: "user" | "bot"; text: string };
 
 import { faq, HOTLINE } from "./faq";
-
-function findAnswer(question: string) {
+export function findAnswer(question: string) {
   const q = question.toLowerCase();
   let best = null;
   let bestScore = 0;
