@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hong Ngoc Hospital Assistant
 
-## Getting Started
+A chat assistant that answers patients' questions about Hong Ngoc Phúc Trường Minh Hospital (opening hours, address, contact and prices), with a source link for every answer.
 
-First, run the development server:
+**Live demo:** https://hongngoc-chatbot.vercel.app
+
+> ⚠️ Unofficial student project, not run by Hong Ngoc Hospital.
+> For official help call 024 7300 8866. In an emergency call 115.
+
+## Features
+- Chat page with replies that stream in word by word
+- Answers only from a hand-checked FAQ, each with its source page
+- Says "I don't know" plus the hotline instead of guessing
+- Emergency check (Vietnamese and English) that runs before anything else
+- Refuses medical advice, diagnosis and medication questions
+- Automated tests and CI on every pull request
+
+## Tech stack
+Next.js (App Router), TypeScript, Tailwind CSS, Vitest, GitHub Actions, Vercel.
+
+## Run it locally
+Requires Node.js 20 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Mystl-birb/hongngoc-chatbot.git
+cd hongngoc-chatbot
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a file named `.env.local` containing:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+MODEL_PROVIDER=fake
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Then run:
 
-## Learn More
+```bash
+npm run dev      # open http://localhost:3000
+npm test         # run the tests
+```
 
-To learn more about Next.js, take a look at the following resources:
+## How it works
+1. The chat page sends the conversation to `/api/chat`.
+2. The server checks for emergencies first, then for medical-advice questions.
+3. Otherwise it finds the best-matching FAQ entry and streams the answer back with its source.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The AI model sits behind one function, `getModel()`, so the fake model can be swapped for a real one by changing an environment variable.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Roadmap
+- [x] Phase 1: FAQ bot with safety checks
+- [ ] Phase 2: answer from the hospital website (scraping and search)
+- [ ] Phase 3: doctor and price lookups, two languages, cost control
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Data use
+Public pages of hongngochospital.vn are used with the hospital's permission. Scraped data is not stored in this repository.
